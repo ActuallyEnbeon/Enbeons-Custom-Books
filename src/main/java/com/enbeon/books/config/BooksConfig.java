@@ -199,7 +199,7 @@ public class BooksConfig {
         HolderLookup.RegistryLookup<Enchantment> enchantmentLookup = null;
         // Only need to create the lookup if books will be displayed
         if (EnbeonsCustomBooks.CONFIG.areBooksDisplayedInPrecedenceScreen()) {
-            enchantmentLookup = VanillaRegistries.createLookup().lookupOrThrow(Registries.ENCHANTMENT);
+            enchantmentLookup = VanillaRegistries.createWorldLookup().lookupOrThrow(Registries.ENCHANTMENT);
         }
         // Create ComponentTextureWrappers for all enchantments and add them to output
         for (String enchantmentName : input) {
