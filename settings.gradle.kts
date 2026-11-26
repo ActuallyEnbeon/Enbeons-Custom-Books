@@ -17,6 +17,7 @@ stonecutter {
     create(rootProject) {
         // See https://stonecutter.kikugie.dev/wiki/start/#choosing-minecraft-versions
         versions("1.21.4", "1.21.5", "1.21.6", "1.21.9", "26.1", "26.3")
+        version("26.4", "26.4-pre-1")
         vcsVersion = "26.3"
     }
 }

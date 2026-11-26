@@ -7,7 +7,9 @@ import dev.isxander.yacl3.api.Option;
 import dev.isxander.yacl3.api.utils.Dimension;
 import dev.isxander.yacl3.gui.AbstractWidget;
 import dev.isxander.yacl3.gui.YACLScreen;
-import dev.isxander.yacl3.gui.utils.GuiUtils;
+//? if <26.1 {
+//import dev.isxander.yacl3.gui.utils.GuiUtils;
+//?}
 import net.minecraft.client.gui.ComponentPath;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.narration.NarratedElementType;
@@ -71,8 +73,16 @@ public record LabelAndItemController(Option<ComponentItemWrapper> option) implem
             updateText();
         }
 
+        //? if <=26.3 {
         @Override
         public void extractRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+            extractRenderState(graphics);
+        }
+        //?}
+
+        //? if >26.3
+        //@Override
+        public void extractRenderState(@NotNull GuiGraphicsExtractor graphics) {
             updateText();
 
             int y = getDimension().y();
@@ -142,9 +152,11 @@ public record LabelAndItemController(Option<ComponentItemWrapper> option) implem
             builder.add(NarratedElementType.TITLE, formatValue());
         }
 
+        //? if <=26.3 {
         @Override
         public @NotNull NarrationPriority narrationPriority() {
             return NarrationPriority.FOCUSED;
         }
+        //?}
     }
 }
