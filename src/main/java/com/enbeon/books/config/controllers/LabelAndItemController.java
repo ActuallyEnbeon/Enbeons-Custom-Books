@@ -28,7 +28,7 @@ import java.util.List;
 // Modified by: ActuallyEnbeon
 // Originally modified date: 3rd February 2026
 /**
- * Renders some text as a label, and optionally extractRenderStates a fake item.
+ * Renders some text as a label, and optionally displays a fake item.
  */
 public record LabelAndItemController(Option<ComponentItemWrapper> option) implements Controller<ComponentItemWrapper> {
     /**
