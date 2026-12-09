@@ -8,8 +8,8 @@ import dev.isxander.yacl3.api.utils.Dimension;
 import dev.isxander.yacl3.gui.AbstractWidget;
 import dev.isxander.yacl3.gui.YACLScreen;
 //? if <26.1 {
-//import dev.isxander.yacl3.gui.utils.GuiUtils;
-//?}
+/*import dev.isxander.yacl3.gui.utils.GuiUtils;
+*///?}
 import net.minecraft.client.gui.ComponentPath;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.narration.NarratedElementType;
@@ -28,7 +28,7 @@ import java.util.List;
 // Modified by: ActuallyEnbeon
 // Originally modified date: 3rd February 2026
 /**
- * Renders some text as a label, and optionally renders a fake item.
+ * Renders some text as a label, and optionally extractRenderStates a fake item.
  */
 public record LabelAndItemController(Option<ComponentItemWrapper> option) implements Controller<ComponentItemWrapper> {
     /**
@@ -74,14 +74,14 @@ public record LabelAndItemController(Option<ComponentItemWrapper> option) implem
         }
 
         //? if <=26.3 {
-        @Override
+        /*@Override
         public void extractRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
             extractRenderState(graphics);
         }
-        //?}
+        *///?}
 
         //? if >26.3
-        //@Override
+        @Override
         public void extractRenderState(@NotNull GuiGraphicsExtractor graphics) {
             updateText();
 
@@ -153,10 +153,10 @@ public record LabelAndItemController(Option<ComponentItemWrapper> option) implem
         }
 
         //? if <=26.3 {
-        @Override
+        /*@Override
         public @NotNull NarrationPriority narrationPriority() {
             return NarrationPriority.FOCUSED;
         }
-        //?}
+        *///?}
     }
 }
